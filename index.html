@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>리듬 게임</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 메인 메뉴 화면 -->
+    <div id="main-menu" class="screen active">
+        <h1>박자 타는 단어</h1>
+        <div class="menu-content">
+            <div class="setting-group">
+                <label for="difficulty-select">난이도:</label>
+                <select id="difficulty-select">
+                    <option value="160">Very Easy (160 BPM)</option>
+                    <option value="170">Easy (170 BPM)</option>
+                    <option value="182" selected>Normal (182 BPM)</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label for="folder-select">게임 선택:</label>
+                <select id="folder-select">
+                    <!-- 동적으로 추가됨 -->
+                </select>
+            </div>
+            <div class="setting-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="show-labels" checked>
+                    <span>이미지 라벨 표시</span>
+                </label>
+            </div>
+            <button id="start-button" class="btn btn-primary">게임 시작</button>
+        </div>
+    </div>
+
+    <!-- 게임 화면 -->
+    <div id="game-screen" class="screen">
+        <div id="round-display">1/5</div>
+        <div id="countdown-display"></div>
+        <div id="game-grid" class="grid">
+            <!-- 동적으로 생성됨 -->
+        </div>
+        <button id="stop-button" class="btn btn-danger">중단</button>
+    </div>
+
+    <!-- 종료 화면 -->
+    <div id="end-screen" class="screen">
+        <h1>게임 종료</h1>
+        <p id="end-message">게임이 종료되었습니다.</p>
+        <button id="home-button" class="btn btn-primary">홈으로 돌아가기</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
