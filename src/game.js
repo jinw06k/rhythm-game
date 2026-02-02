@@ -43,7 +43,7 @@ async function init() {
 // 게임 폴더 목록 로드 (game_folders.json 자동 생성됨 - start.command 실행 시)
 async function loadGameFolders() {
     try {
-        const response = await fetch('game_folders.json?t=' + Date.now());
+        const response = await fetch('/game_folders.json?t=' + Date.now());
         const folders = await response.json();
 
         folderSelect.innerHTML = '';
@@ -123,7 +123,7 @@ async function loadGameData() {
     gameState.names = parseNames(namesText);
 
     // song.mp3 로드 (루트 디렉토리에서)
-    gameState.songAudio = new Audio('song.mp3');
+    gameState.songAudio = new Audio('/src/song.mp3');
     gameState.songAudio.loop = true; // 음악 반복 재생
 }
 

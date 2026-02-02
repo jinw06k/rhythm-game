@@ -1,7 +1,7 @@
 # 비공개 게임 폴더
-game_4dubai/
-game_4kitchen/
-game_4team/
+games/game_4dubai/
+games/game_4kitchen/
+games/game_4team/
 
 # 자동 생성 파일
 game_folders.json

@@ -39,7 +39,7 @@ h1 {
 
 /* 메인 메뉴 스타일 */
 #main-menu {
-    background-image: url('KISA_LOGO.png');
+    background-image: url('/KISA_LOGO.png');
     background-repeat: no-repeat;
     background-position: center;
     background-size: 60%;
