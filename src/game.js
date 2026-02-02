@@ -51,14 +51,15 @@ async function loadGameFolders() {
         const loadPromises = folders.map(async folder => {
             let displayName = folder;
             try {
-                const nameResp = await fetch(`${folder}/name.txt?t=${Date.now()}`);
+                const nameResp = await fetch(`/${folder}/name.txt?t=${Date.now()}`);
                 const nameText = await nameResp.text();
                 const names = nameText.trim().split('\n')
                     .map(line => line.split(':')[1]?.trim())
                     .filter(Boolean);
                 if (names.length > 0) {
-                    const playerCount = names.length;
-                    displayName = `[${playerCount}명] ${names.join(' / ')}`;
+                    displayName = names.length > 1
+                        ? `${names[0]}+${names.length - 1}`
+                        : names[0];
                 }
             } catch (e) { /* 이름 로드 실패 시 폴더명 사용 */ }
             return { folder, displayName };
@@ -110,7 +111,7 @@ async function startGame() {
 
 // 게임 데이터 로드
 async function loadGameData() {
-    const basePath = `${gameState.gameFolder}`;
+    const basePath = `/${gameState.gameFolder}`;
 
     // rounds.txt 로드 (캐시 방지)
     const roundsResponse = await fetch(`${basePath}/rounds.txt?t=${Date.now()}`);
@@ -278,7 +279,7 @@ function createGrid(roundNum) {
         gridItem.dataset.index = i;
 
         const img = document.createElement('img');
-        img.src = `${gameState.gameFolder}/images/${letter}.png`;
+        img.src = `/${gameState.gameFolder}/images/${letter}.png`;
         img.alt = letter;
 
         const label = document.createElement('div');
