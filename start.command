@@ -22,6 +22,6 @@ echo "]" >> game_folders.json
 echo "게임 폴더 자동 감지 완료: $(cat game_folders.json)"
 echo ""
 echo "서버 시작: http://localhost:8000/src/index.html"
-echo "브라우저에서 위 주소로 접속하세요."
 echo ""
+open "http://localhost:8000/src/index.html" &
 python3 -m http.server 8000
