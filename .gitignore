@@ -1,10 +1,7 @@
-# 예시 게임(game_5honey)만 포함, 나머지 게임 폴더 제외
-game_3rice/
-game_3star/
+# 비공개 게임 폴더
 game_4dubai/
 game_4kitchen/
 game_4team/
-game_5ruler/
 
 # 자동 생성 파일
 game_folders.json
